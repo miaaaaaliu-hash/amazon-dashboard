@@ -269,8 +269,14 @@ window.DashboardCharts = (function () {
   function chartGmvLatest(D) {
     var c = init('chart-gmv-latest'); if (!c) return;
     var rows = D.competitor.gmv || [];
-    var last = rows[rows.length - 1] || {};
     var brands = D.competitor.brands || [];
+    // 取最后一条有实际数据的月份，避免源表末尾的空占位行导致全为 0
+    var last = {};
+    for (var i = rows.length - 1; i >= 0; i--) {
+      var r = rows[i] || {};
+      var hasVal = brands.some(function (b) { return (r[b] || 0) > 0; });
+      if (hasVal) { last = r; break; }
+    }
     var data = brands.map(function (b) { return { name: b, value: last[b] ? last[b] : 0 }; });
     data.sort(function (a, b) { return a.value - b.value; });
     c.setOption({
