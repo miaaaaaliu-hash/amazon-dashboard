@@ -575,6 +575,22 @@ window.DashboardCharts = (function () {
     });
   }
 
+  // 美国站销量排名口径提示：Mammotion 为纯主机，其余品牌含配件
+  function updateRankUnitsLabel(D, siteName) {
+    var title = document.getElementById('rank-units-title');
+    var holder = document.getElementById('chart-rank-units');
+    if (!title || !holder) return;
+    var tag = holder.closest('.card').querySelector('.tag');
+    var notes = D.data_notes || {};
+    if (siteName === 'US') {
+      title.textContent = 'Mammotion（纯主机）YTD销量 TOP 15';
+      if (tag && !notes.ytd_units) tag.textContent = '其余品牌含配件';
+    } else {
+      title.textContent = 'YTD 销量 TOP 15';
+      if (tag && !notes.ytd_units) tag.textContent = '台';
+    }
+  }
+
   function renderAll(D, currency, currencyName, siteName) {
     readStyle();
     CUR = currency || '$';
@@ -585,6 +601,7 @@ window.DashboardCharts = (function () {
     renderKPI(D); chartUnitsTrend(D); chartGmsTrend(D); chartYoY(D);
     chartShareTrend(D); chartGmvTrend(D); chartGmvLatest(D);
     chartRankUnits(D); chartRankGms(D); chartMmDual(D, siteName); chartMmShare(D);
+    updateRankUnitsLabel(D, siteName);
     renderTable(D); renderInsights(D);
     chartNsTrend();
     chartNsOrders();
