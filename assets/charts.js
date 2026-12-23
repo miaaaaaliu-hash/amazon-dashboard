@@ -588,6 +588,11 @@ window.DashboardCharts = (function () {
     if (!title || !holder) return;
     var tag = holder.closest('.card').querySelector('.tag');
     var notes = D.data_notes || {};
+    // 板块标题按数据实际覆盖月份显示（如 1-11月）
+    var secTitle = document.getElementById('rank-section-title');
+    if (secTitle) {
+      secTitle.textContent = '品牌 YTD 排名' + (notes.ytd_period ? '（1-' + notes.ytd_period + '月）' : '');
+    }
     if (siteName === 'US') {
       title.textContent = 'Mammotion（纯主机）YTD销量 TOP 15';
       if (tag && !notes.ytd_units) tag.textContent = '其余品牌含配件';
