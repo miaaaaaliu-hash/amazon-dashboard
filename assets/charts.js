@@ -593,11 +593,10 @@ window.DashboardCharts = (function () {
     if (secTitle) {
       secTitle.textContent = '品牌 YTD 排名' + (notes.ytd_period ? '（1-' + notes.ytd_period + '月）' : '');
     }
+    title.textContent = 'YTD 销量 TOP 15';
     if (siteName === 'US') {
-      title.textContent = 'Mammotion（纯主机）YTD销量 TOP 15';
       if (tag && !notes.ytd_units) tag.textContent = '其余品牌含配件';
     } else {
-      title.textContent = 'YTD 销量 TOP 15';
       if (tag && !notes.ytd_units) tag.textContent = '台';
     }
   }
